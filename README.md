@@ -14,7 +14,7 @@ The New Relic agent also forwards Winston logs on its own. When I wrote this tra
 
 Node.js 22 or later.
 
-New Relic agent 12.14.0 or later, up to and including version 14, installed by your application. Earlier agents cut each log message to 1,024 characters and lack the setting described in [Agent Log Forwarding](#agent-log-forwarding). The test suite of the transport runs against version 14 of the agent. A new agent major version is added to the supported range once it has been checked.
+New Relic agent 12.14.0 or later, up to and including version 14, installed by your application. Agents before 12.14.0 cut each log message to 1,024 characters, and agents before 12.4.0 also lack the setting described in [Agent Log Forwarding](#agent-log-forwarding). The test suite of the transport runs against version 14 of the agent. A new agent major version is added to the supported range once it has been checked.
 
 From version 3.0.0 the agent is a peer dependency, so the transport uses the same copy of the agent your application loads instead of installing one of its own. Versions 1.0.6 to 2.1.0 of the transport depended on one exact agent version, which put a second copy of the agent in applications that used a different one.
 
