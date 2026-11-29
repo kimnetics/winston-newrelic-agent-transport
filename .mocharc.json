@@ -2,9 +2,6 @@
   "extensions": [
     "ts"
   ],
-  "require": [
-    "test/setup.ts"
-  ],
   "spec": [
     "test/**/*.ts"
   ],
