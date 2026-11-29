@@ -41,7 +41,7 @@
     "winston-transport": "^4.9.0"
   },
   "peerDependencies": {
-    "newrelic": ">=11.22.0 <15"
+    "newrelic": ">=12.14.0 <15"
   },
   "devDependencies": {
     "@types/chai": "^5.2.3",

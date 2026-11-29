@@ -4,9 +4,15 @@ import sinon from 'sinon'
 import newrelic from 'newrelic'
 import { LEVEL, MESSAGE } from 'triple-beam'
 
-import NewrelicTransport, { type RejectCriteriaItem } from '../src/index'
+import NewrelicTransport, { NewrelicTransport as NamedNewrelicTransport, type RejectCriteriaItem } from '../src/index'
 
 describe('NewrelicTransport', () => {
+  describe('exports', () => {
+    it('should provide the class as both the default and a named export', () => {
+      expect(NamedNewrelicTransport).to.equal(NewrelicTransport)
+    })
+  })
+
   describe('constructor', () => {
     it('should set the proper name', () => {
       const transport = new NewrelicTransport()
