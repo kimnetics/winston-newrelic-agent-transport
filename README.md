@@ -14,15 +14,29 @@ The New Relic agent also forwards Winston logs on its own. When I wrote this tra
 
 Node.js 22 or later.
 
-New Relic agent 14.3.3 or later, installed by your application. From version 2.2.0 the agent is a peer dependency, so the transport uses the same copy of the agent your application loads instead of installing one of its own. Versions 2.0.0 to 2.1.0 depended on one exact agent version, which put a second copy of the agent in applications that used a different one.
+New Relic agent 11.22.0 or later, up to and including version 14, installed by your application. Version 11.22.0 is the first agent release that supports Node.js 22. The transport is tested against agent versions 11 to 14, and a new agent major version is added to the supported range once it has been checked.
 
-Version 14 of the agent dropped support for Node.js 20. If you need to run on an older version of Node.js, version 1.0.11 of this transport uses version 12 of the agent, which supports Node.js 18 or later.
+From version 3.0.0 the agent is a peer dependency, so the transport uses the same copy of the agent your application loads instead of installing one of its own. Every earlier version of the transport depended on one exact agent version, which put a second copy of the agent in applications that used a different one.
+
+If you need to run on a version of Node.js older than 22, version 1.0.11 of this transport supports Node.js 18 or later. It depends on exactly version 12.16.1 of the agent, so an application using any other agent version ends up with two copies of the agent.
 
 ## Installation
 
 ```sh
-npm install --save newrelic winston-newrelic-agent-transport
+npm install --save winston-newrelic-agent-transport
 ```
+
+The transport does not install the New Relic agent. If your application does not already have it, add it as well:
+
+```sh
+npm install --save newrelic
+```
+
+## Upgrading to 3.0.0
+
+Version 3.0.0 no longer installs the New Relic agent for you. Before upgrading, make sure `newrelic` is listed in the `dependencies` of your application, at version 11.22.0 or later and below 15. Applications that already list the agent need no other change.
+
+This matters most with package managers that do not install peer dependencies automatically, such as Yarn 1, npm with `legacy-peer-deps` set, or pnpm with `auto-install-peers` turned off. There, an application that relied on the copy of the agent this transport used to bring in will fail at startup because `newrelic` cannot be found.
 
 ## Usage
 

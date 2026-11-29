@@ -1,16 +1,21 @@
 {
   "name": "winston-newrelic-agent-transport",
-  "version": "2.2.0",
+  "version": "3.0.0",
   "description": "A Winston transport using the New Relic agent.",
   "type": "module",
-  "main": "./dist/index.js",
-  "module": "./dist/index.mjs",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "require": "./dist/index.cjs",
-      "import": "./dist/index.js"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     }
   },
   "files": [
@@ -36,7 +41,7 @@
     "winston-transport": "^4.9.0"
   },
   "peerDependencies": {
-    "newrelic": ">=14.3.3"
+    "newrelic": ">=11.22.0 <15"
   },
   "devDependencies": {
     "@types/chai": "^5.2.3",
