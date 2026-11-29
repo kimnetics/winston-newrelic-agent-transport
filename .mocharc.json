@@ -5,6 +5,11 @@
   "spec": [
     "test/**/*.ts"
   ],
+  "watch-ignore": [
+    "node_modules",
+    ".git",
+    "dist"
+  ],
   "node-option": [
     "experimental-specifier-resolution=node",
     "loader=ts-node/esm"

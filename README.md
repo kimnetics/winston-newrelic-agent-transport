@@ -26,17 +26,19 @@ If you need to run on a version of Node.js older than 22, version 1.0.11 of this
 npm install --save winston-newrelic-agent-transport
 ```
 
-The transport does not install the New Relic agent. If your application does not already have it, add it as well:
+The transport expects your application to provide the New Relic agent. If your application does not already list it, add it as well:
 
 ```sh
 npm install --save newrelic
 ```
 
+npm 7 and later install a missing peer dependency automatically, so the transport may work without this step. The agent is then whatever the newest supported version is at install time and does not appear in your `package.json`. Listing `newrelic` yourself keeps the version under your control.
+
 ## Upgrading to 3.0.0
 
-Version 3.0.0 no longer installs the New Relic agent for you. Before upgrading, make sure `newrelic` is listed in the `dependencies` of your application, at version 12.14.0 or later and below 15. Applications that already list the agent need no other change.
+Version 3.0.0 no longer brings its own pinned copy of the New Relic agent. Before upgrading, make sure `newrelic` is listed in the `dependencies` of your application, at version 12.14.0 or later and below 15. Applications that already list the agent need no other change.
 
-This matters most with package managers that do not install peer dependencies automatically, such as Yarn, npm with `legacy-peer-deps` set, or pnpm with `auto-install-peers` turned off. There, an application that relied on the copy of the agent this transport used to bring in will fail at startup because `newrelic` cannot be found.
+What happens to an application that relied on the copy of the agent this transport used to bring in depends on the package manager. npm 7 and later install a supported agent automatically, but its version is not recorded in your `package.json`. Package managers that do not install peer dependencies automatically, such as Yarn, npm with `legacy-peer-deps` set, or pnpm with `auto-install-peers` turned off, leave the agent out, and the application fails at startup because `newrelic` cannot be found.
 
 ## Usage
 
