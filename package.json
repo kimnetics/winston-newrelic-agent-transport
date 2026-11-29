@@ -71,7 +71,8 @@
   "scripts": {
     "build": "tsup",
     "lint": "eslint . --ext .ts",
-    "test": "npm run build && NEW_RELIC_ENABLED=false mocha"
+    "test": "NEW_RELIC_ENABLED=false mocha",
+    "release": "npm run lint && npm test && npm publish"
   },
   "author": "Gregory Kim <gkim@kimnetics.com>",
   "license": "MIT",

@@ -36,7 +36,7 @@ npm install --save newrelic
 
 Version 3.0.0 no longer installs the New Relic agent for you. Before upgrading, make sure `newrelic` is listed in the `dependencies` of your application, at version 12.14.0 or later and below 15. Applications that already list the agent need no other change.
 
-This matters most with package managers that do not install peer dependencies automatically, such as Yarn 1, npm with `legacy-peer-deps` set, or pnpm with `auto-install-peers` turned off. There, an application that relied on the copy of the agent this transport used to bring in will fail at startup because `newrelic` cannot be found.
+This matters most with package managers that do not install peer dependencies automatically, such as Yarn, npm with `legacy-peer-deps` set, or pnpm with `auto-install-peers` turned off. There, an application that relied on the copy of the agent this transport used to bring in will fail at startup because `newrelic` cannot be found.
 
 ## Usage
 
