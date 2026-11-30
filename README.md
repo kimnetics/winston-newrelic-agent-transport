@@ -14,13 +14,31 @@ The New Relic agent also forwards Winston logs on its own. When I wrote this tra
 
 Node.js 22 or later.
 
-Version 2.0.0 uses version 14 of the New Relic agent, which dropped support for Node.js 20. If you need to run on an older version of Node.js, version 1.0.11 of this transport uses version 12 of the agent, which supports Node.js 18 or later.
+New Relic agent 12.14.0 or later, up to and including version 14, installed by your application. Agents before 12.14.0 cut each log message to 1,024 characters, and agents before 12.4.0 also lack the setting described in [Agent Log Forwarding](#agent-log-forwarding). The test suite of the transport runs against version 14 of the agent. A new agent major version is added to the supported range once it has been checked.
+
+From version 3.0.0 the agent is a peer dependency, so the transport uses the same copy of the agent your application loads instead of installing one of its own. Versions 1.0.6 to 2.1.0 of the transport depended on one exact agent version, which put a second copy of the agent in applications that used a different one.
+
+If you need to run on a version of Node.js older than 22, version 1.0.11 of this transport supports Node.js 18 or later. It depends on exactly version 12.16.1 of the agent, so an application using any other agent version ends up with two copies of the agent.
 
 ## Installation
 
 ```sh
 npm install --save winston-newrelic-agent-transport
 ```
+
+The transport expects your application to provide the New Relic agent. If your application does not already list it, add it as well:
+
+```sh
+npm install --save newrelic
+```
+
+npm 7 and later install a missing peer dependency automatically, so the transport may work without this step. The agent is then whatever the newest supported version is at install time and does not appear in your `package.json`. Listing `newrelic` yourself keeps the version under your control.
+
+## Upgrading to 3.0.0
+
+Version 3.0.0 no longer brings its own pinned copy of the New Relic agent. Before upgrading, make sure `newrelic` is listed in the `dependencies` of your application, at version 12.14.0 or later and below 15. Applications that already list the agent need no other change.
+
+What happens to an application that relied on the copy of the agent this transport used to bring in depends on the package manager. npm 7 and later install a supported agent automatically, but its version is not recorded in your `package.json`. Package managers that do not install peer dependencies automatically, such as Yarn, npm with `legacy-peer-deps` set, or pnpm with `auto-install-peers` turned off, leave the agent out, and the application fails at startup because `newrelic` cannot be found.
 
 ## Usage
 
@@ -37,6 +55,12 @@ const logger = createLogger({
 })
 
 export default logger
+```
+
+In a CommonJS application, use the named export, because `require` does not return the class itself:
+
+```javascript
+const { NewrelicTransport } = require('winston-newrelic-agent-transport')
 ```
 
 ### Options
@@ -91,7 +115,7 @@ A hosting provider was sending many health checks to our site and we wished to e
 
 ## Agent Log Forwarding
 
-The New Relic agent has its own Winston support. When agent log forwarding is enabled, which is the default, the agent adds a transport named `newrelic` to each Winston logger you create and forwards every log entry through it. This happens even when using ECMAScript modules.
+The New Relic agent has its own Winston support. When agent log forwarding is enabled, which is the default, the agent adds a transport named `newrelic` to each Winston logger you create and forwards every log entry through it. With recent agent versions this happens even when using ECMAScript modules.
 
 That transport does not know about your rejectCriteria, so the entries you meant to exclude are still sent to New Relic. The entries you did not exclude are sent twice, once by each transport. The two copies do not look alike, because the agent sends the Winston log line as it stands while this transport sends what your format chain produced, so the duplication is not always obvious.
 

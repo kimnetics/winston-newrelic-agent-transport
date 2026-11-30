@@ -13,7 +13,7 @@ export interface RejectCriteriaItem {
   regex: string
 }
 
-export default class NewrelicTransport extends Transport {
+export class NewrelicTransport extends Transport {
   public readonly name: string
   private readonly rejectCriteria?: RejectCriteria
   private readonly regexes = new Map<string, RegExp>()
@@ -130,3 +130,5 @@ export default class NewrelicTransport extends Transport {
     return parts
   }
 }
+
+export default NewrelicTransport

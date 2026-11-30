@@ -1,16 +1,21 @@
 {
   "name": "winston-newrelic-agent-transport",
-  "version": "2.1.0",
+  "version": "3.0.0",
   "description": "A Winston transport using the New Relic agent.",
   "type": "module",
-  "main": "./dist/index.js",
-  "module": "./dist/index.mjs",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "require": "./dist/index.cjs",
-      "import": "./dist/index.js"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     }
   },
   "files": [
@@ -32,9 +37,11 @@
     "node": ">=22"
   },
   "dependencies": {
-    "newrelic": "14.3.3",
     "triple-beam": "^1.4.1",
     "winston-transport": "^4.9.0"
+  },
+  "peerDependencies": {
+    "newrelic": ">=12.14.0 <15"
   },
   "devDependencies": {
     "@types/chai": "^5.2.3",
@@ -48,6 +55,7 @@
     "eslint-plugin-n": "^16.6.2",
     "eslint-plugin-promise": "^6.6.0",
     "mocha": "^11.7.6",
+    "newrelic": "^14.3.3",
     "sinon": "^22.1.0",
     "ts-node": "^10.9.2",
     "tsup": "^8.5.1",
@@ -63,7 +71,9 @@
   "scripts": {
     "build": "tsup",
     "lint": "eslint . --ext .ts",
-    "test": "NEW_RELIC_ENABLED=false mocha"
+    "test": "NEW_RELIC_ENABLED=false mocha",
+    "prepack": "npm run build",
+    "release": "npm run lint && npm run build && npm test && npm publish"
   },
   "author": "Gregory Kim <gkim@kimnetics.com>",
   "license": "MIT",
